@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>.workflow</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --fg: #1c1917;
+      --fg-muted: #57534e;
+      --surface: #f5f5f4;
+      --border: #d6d3d1;
+      --accent: #4a6741;
+      --accent-light: #e8ede7;
+      --code-bg: #292524;
+      --code-fg: #e7e5e4;
+      --link: #4a6741;
+      --table-stripe: #f5f5f4;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #1c1917;
+        --fg: #e7e5e4;
+        --fg-muted: #a8a29e;
+        --surface: #292524;
+        --border: #44403c;
+        --accent: #86a97d;
+        --accent-light: #2a3328;
+        --code-bg: #0c0a09;
+        --code-fg: #d6d3d1;
+        --link: #86a97d;
+        --table-stripe: #292524;
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #1c1917;
+      --fg: #e7e5e4;
+      --fg-muted: #a8a29e;
+      --surface: #292524;
+      --border: #44403c;
+      --accent: #86a97d;
+      --accent-light: #2a3328;
+      --code-bg: #0c0a09;
+      --code-fg: #d6d3d1;
+      --link: #86a97d;
+      --table-stripe: #292524;
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      padding: 0 max(16px, env(safe-area-inset-left, 0px)) 0 max(16px, env(safe-area-inset-right, 0px));
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 3rem 0 4rem;
+    }
+
+    .header {
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header h1 {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+      margin-bottom: 0.5rem;
+    }
+
+    .header p {
+      color: var(--fg-muted);
+      font-size: 1.05rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--link);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      background: var(--accent-light);
+      transition: opacity 0.15s;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.8;
+    }
+
+    /* Markdown content styling */
+    #content h1 { display: none; }
+
+    #content h2 {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--fg);
+      letter-spacing: -0.01em;
+    }
+
+    #content h3 {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      color: var(--fg);
+    }
+
+    #content p {
+      margin-bottom: 1rem;
+      color: var(--fg);
+    }
+
+    #content a {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    #content strong {
+      font-weight: 600;
+      color: var(--fg);
+    }
+
+    #content ul, #content ol {
+      margin-bottom: 1rem;
+      padding-left: 1.5rem;
+    }
+
+    #content li {
+      margin-bottom: 0.4rem;
+    }
+
+    #content li::marker {
+      color: var(--fg-muted);
+    }
+
+    #content hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2.5rem 0;
+    }
+
+    #content em {
+      font-style: italic;
+      color: var(--fg-muted);
+    }
+
+    #content blockquote {
+      border-left: 3px solid var(--accent);
+      padding-left: 1rem;
+      margin: 1.5rem 0;
+      color: var(--fg-muted);
+    }
+
+    #content code {
+      font-family: 'SF Mono', 'Fira Code', 'Fira Mono', Menlo, Consolas, monospace;
+      font-size: 0.875em;
+      background: var(--surface);
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+      color: var(--fg);
+    }
+
+    #content pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 1.25rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 1.25rem 0;
+      line-height: 1.5;
+    }
+
+    #content pre code {
+      background: none;
+      padding: 0;
+      font-size: 0.85rem;
+      color: var(--code-fg);
+    }
+
+    #content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.9rem;
+    }
+
+    #content th {
+      text-align: left;
+      font-weight: 600;
+      padding: 0.6rem 0.75rem;
+      border-bottom: 2px solid var(--border);
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
+      color: var(--fg-muted);
+    }
+
+    #content td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    #content tr:nth-child(even) td {
+      background: var(--table-stripe);
+    }
+
+    .footer {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--fg-muted);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .footer a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 4rem 0;
+      color: var(--fg-muted);
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 2rem 0 3rem; }
+      .header { margin-bottom: 2rem; }
+      #content h2 { font-size: 1.3rem; }
+      #content table { font-size: 0.8rem; }
+      #content th, #content td { padding: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>.workflow</h1>
+      <p>A structured method for building software with humans and AI agents.</p>
+      <nav class="nav-links">
+        <a href="WORKFLOW.md">WORKFLOW.md</a>
+        <a href="LICENSE.md">License</a>
+        <a href="https://github.com/jacobmentalconstruct/.WorkFLOW">GitHub</a>
+      </nav>
+    </header>
+
+    <div id="content">
+      <div class="loading">Loading…</div>
+    </div>
+
+    <footer class="footer">
+      <span>Jacob Lambert · CC BY-SA 4.0</span>
+      <a href="https://github.com/jacobmentalconstruct/.WorkFLOW">View on GitHub</a>
+    </footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/15.0.4/marked.min.js"></script>
+  <script>
+    fetch('README.md')
+      .then(function(r) { return r.text(); })
+      .then(function(md) {
+        document.getElementById('content').innerHTML = marked.parse(md);
+      })
+      .catch(function() {
+        document.getElementById('content').innerHTML =
+          '<p>Could not load README.md. <a href="README.md">View it directly</a>.</p>';
+      });
+  </script>
+</body>
+</html>
